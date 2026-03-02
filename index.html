@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Портал открытых данных — демо</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Интерактивный прототип портала открытых данных для демонстрации гос-заказчику."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="logo-block">
+        <div class="logo-mark">OD</div>
+        <div class="logo-text">
+          <span class="logo-title">Открытые данные</span>
+          <span class="logo-subtitle">Единый портал · Демо</span>
+        </div>
+      </div>
+      <nav class="main-nav">
+        <button class="nav-link is-active" data-view-target="homeView">
+          Главная
+        </button>
+        <button class="nav-link" data-view-target="catalogView">
+          Каталог данных
+        </button>
+        <button class="nav-link" data-view-target="developersView">
+          Для разработчиков
+        </button>
+        <button class="nav-link" data-view-target="agencyView">
+          Кабинет ведомства
+        </button>
+        <button class="nav-link" data-view-target="lawsView">
+          Законодательство
+        </button>
+        <button class="nav-link" data-view-target="dashboardView">
+          Дашборд
+        </button>
+      </nav>
+    </header>
+
+    <main class="app-main">
+      <!-- Главная -->
+      <section class="view view--active" id="homeView">
+        <div class="hero">
+          <div class="hero-content">
+            <div class="hero-badge">
+              Официальный портал открытых данных субъекта РФ · Демо
+            </div>
+            <h1>Портал открытых данных субъекта РФ</h1>
+            <p class="hero-lead">
+              Доступ к наборам открытых данных органов власти и организаций
+              субъекта РФ, приложения на их основе и актуальная информация об
+              обновлениях.
+            </p>
+            <div class="hero-search">
+              <input
+                id="globalSearchInput"
+                type="search"
+                class="hero-search-input"
+                placeholder="Поиск по наборам данных, тематикам и ведомствам"
+              />
+              <button
+                class="btn btn-primary"
+                id="globalSearchBtn"
+                data-view-target="catalogView"
+              >
+                Найти набор данных
+              </button>
+            </div>
+            <div class="hero-actions">
+              <button
+                class="btn btn-primary"
+                data-view-target="catalogView"
+                data-hero-action="toCatalog"
+              >
+                Перейти в каталог данных
+              </button>
+              <button
+                class="btn btn-ghost"
+                data-view-target="developersView"
+              >
+                Посмотреть API
+              </button>
+            </div>
+            <div class="hero-highlights">
+              <div class="highlight-card">
+                <span class="highlight-value" id="metricDatasets">0</span>
+                <span class="highlight-label">наборов данных</span>
+              </div>
+              <div class="highlight-card">
+                <span class="highlight-value" id="metricAgencies">0</span>
+                <span class="highlight-label">органов власти</span>
+              </div>
+              <div class="highlight-card">
+                <span class="highlight-value" id="metricApps">0</span>
+                <span class="highlight-label">
+                  приложений на основе данных
+                </span>
+              </div>
+              <div class="highlight-card">
+                <span class="highlight-value" id="metricApiCalls">0</span>
+                <span class="highlight-label">API‑запросов за месяц</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <section class="section">
+          <header class="section-header">
+            <h2>Последние обновления наборов данных</h2>
+            <p class="section-subtitle">
+              Наборы, которые были обновлены в ближайшее время. Данные
+              демонстрационные и используются для иллюстрации работы портала.
+            </p>
+          </header>
+          <div class="table-wrapper">
+            <table class="simple-table" id="latestUpdatesTable"></table>
+          </div>
+        </section>
+
+        <section class="section">
+          <header class="section-header">
+            <h2>Приложения на основе открытых данных</h2>
+            <p class="section-subtitle">
+              Примеры цифровых сервисов, создаваемых на основе открытых данных
+              субъекта РФ.
+            </p>
+          </header>
+          <div class="hero-panel">
+            <div class="hero-panel-header">
+              <span>Приложения на основе данных</span>
+            </div>
+            <ul class="apps-list" id="appsList"></ul>
+            <p class="hero-note">
+              Раздел демонстрирует примеры цифровых сервисов, которые могут
+              использовать открытые данные субъекта РФ.
+            </p>
+          </div>
+        </section>
+
+        <section class="section">
+          <header class="section-header">
+            <h2>Кому полезен портал</h2>
+          </header>
+          <div class="cards-grid">
+            <article class="card">
+              <h3>Руководству региона</h3>
+              <p>
+                Контроль активности ведомств и использование открытых данных:
+                сколько наборов опубликовано, кем и как часто ими пользуются.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Аналитикам и экспертам</h3>
+              <p>
+                Быстрый поиск, фильтрация и визуализации — таблицы, графики и
+                карты для построения аналитических отчётов.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Разработчикам и стартапам</h3>
+              <p>
+                Единые API с документацией и примерами кода для интеграций и
+                создания цифровых сервисов.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Ведомствам</h3>
+              <p>
+                Публикация и обновление наборов данных в понятном мастере,
+                соответствие стандартам открытых данных.
+              </p>
+            </article>
+          </div>
+        </section>
+      </section>
+
+      <!-- Каталог данных -->
+      <section class="view" id="catalogView">
+        <header class="section-header section-header--with-actions">
+          <div>
+            <h2>Каталог наборов данных</h2>
+            <p class="section-subtitle">
+              Найдите нужные наборы по тематике, ведомству и формату. Данные в
+              этом прототипе — демонстрационные.
+            </p>
+          </div>
+          <div class="section-actions">
+            <button
+              class="btn btn-ghost"
+              data-view-target="dashboardView"
+              title="Перейти к дашборду руководителя"
+            >
+              Смотреть дашборд руководителя
+            </button>
+          </div>
+        </header>
+
+        <div class="catalog-layout">
+          <aside class="catalog-filters">
+            <h3>Фильтры</h3>
+            <div class="filter-group">
+              <label for="searchInput">Поиск по названию и описанию</label>
+              <input
+                id="searchInput"
+                type="search"
+                placeholder="Например, транспорт, образование..."
+              />
+            </div>
+            <div class="filter-group">
+              <label for="topicFilter">Тематика</label>
+              <select id="topicFilter">
+                <option value="">Все тематики</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label for="agencyFilter">Ведомство</label>
+              <select id="agencyFilter">
+                <option value="">Все ведомства</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label for="formatFilter">Формат</label>
+              <select id="formatFilter">
+                <option value="">Все форматы</option>
+              </select>
+            </div>
+            <button class="btn btn-ghost" id="resetFiltersBtn">
+              Сбросить фильтры
+            </button>
+          </aside>
+
+          <section class="catalog-results">
+            <div class="catalog-summary">
+              <span id="catalogCount">0</span>
+              <span>наборов соответствует фильтрам</span>
+            </div>
+            <div class="cards-grid" id="datasetsList"></div>
+          </section>
+        </div>
+      </section>
+
+      <!-- Карточка набора данных -->
+      <section class="view" id="datasetDetailView">
+        <header class="section-header section-header--with-actions">
+          <div>
+            <button class="back-link" data-view-target="catalogView">
+              ← Назад к каталогу
+            </button>
+            <h2 id="detailTitle">Название набора данных</h2>
+            <p class="section-subtitle" id="detailSubtitle"></p>
+            <div class="chips" id="detailChips"></div>
+          </div>
+          <div class="section-actions">
+            <button
+              class="btn btn-ghost"
+              data-view-target="developersView"
+              id="detailToApiBtn"
+            >
+              Открыть API этого набора
+            </button>
+          </div>
+        </header>
+
+        <div class="detail-meta" id="detailMeta"></div>
+
+        <div class="tabs" data-tabs-root>
+          <div class="tabs-list">
+            <button
+              class="tabs-trigger is-active"
+              data-tab-target="tabDescription"
+            >
+              Описание
+            </button>
+            <button class="tabs-trigger" data-tab-target="tabTable">
+              Данные (таблица)
+            </button>
+            <button class="tabs-trigger" data-tab-target="tabMap">
+              Карта
+            </button>
+            <button class="tabs-trigger" data-tab-target="tabChart">
+              График
+            </button>
+          </div>
+
+          <div class="tabs-panels">
+            <section
+              class="tabs-panel tabs-panel--active"
+              id="tabDescription"
+            >
+              <h3>Описание набора</h3>
+              <p id="detailLongDescription"></p>
+              <h4>Примеры использования</h4>
+              <ul id="detailUseCases" class="bullet-list"></ul>
+            </section>
+
+            <section class="tabs-panel" id="tabTable">
+              <h3>Предпросмотр таблицы</h3>
+              <p class="muted">
+                Отображаются первые строки демонстрационного набора. В реальном
+                портале доступна полная таблица, экспорт и расширенная
+                фильтрация.
+              </p>
+              <div class="table-wrapper">
+                <table id="detailTable"></table>
+              </div>
+            </section>
+
+            <section class="tabs-panel" id="tabMap">
+              <h3>Пример карты</h3>
+              <p class="muted">
+                В коробочном решении геопривязанные данные визуализируются на
+                карте. Здесь показан статический пример.
+              </p>
+              <div class="map-placeholder">
+                <div class="map-layer map-layer--grid"></div>
+                <div class="map-layer map-layer--points"></div>
+                <div class="map-legend">
+                  <span class="legend-title">Плотность показателя</span>
+                  <div class="legend-scale">
+                    <span>Низкая</span>
+                    <div class="legend-gradient"></div>
+                    <span>Высокая</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="tabs-panel" id="tabChart">
+              <h3>Пример графика</h3>
+              <p class="muted">
+                На графике демонстрируется динамика показателя по времени. В
+                реальном решении доступен выбор типа графика и параметров.
+              </p>
+              <div class="chart-placeholder" id="detailChart"></div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <!-- Для разработчиков (API) -->
+      <section class="view" id="developersView">
+        <header class="section-header">
+          <h2>API портала открытых данных</h2>
+          <p class="section-subtitle">
+            Единое API для доступа к наборам данных. Ниже — примеры запросов на
+            основе демонстрационных данных.
+          </p>
+        </header>
+
+        <section class="section two-column">
+          <div>
+            <h3>Пример получения записей набора</h3>
+            <p>
+              Базовый endpoint для получения записей конкретного набора данных:
+            </p>
+            <pre class="code-block">
+GET /api/v1/datasets/{datasetId}/records?limit=100&amp;offset=0
+            </pre>
+            <p>С типичными параметрами:</p>
+            <ul class="bullet-list">
+              <li><code>limit</code> — количество записей на страницу;</li>
+              <li><code>offset</code> — смещение для пагинации;</li>
+              <li>
+                <code>filters</code> — JSON-объект с фильтрами по полям;
+              </li>
+              <li><code>sort</code> — сортировка по полю и направлению.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Пример запроса (curl)</h3>
+            <pre class="code-block">
+curl -X GET \
+  "https://demo.opendata.gov/api/v1/datasets/transport-routes/records?limit=50" \
+  -H "X-API-Key: &lt;ВАШ_API_КЛЮЧ&gt;"
+            </pre>
+
+            <h3>Пример на JavaScript (fetch)</h3>
+            <pre class="code-block">
+fetch("https://demo.opendata.gov/api/v1/datasets/healthcare-beds/records?limit=100", {
+  headers: {
+    "X-API-Key": "&lt;ВАШ_API_КЛЮЧ&gt;"
+  }
+})
+  .then(res =&gt; res.json())
+  .then(console.log);
+            </pre>
+          </div>
+        </section>
+
+        <section class="section two-column">
+          <div>
+            <h3>Форматы и версии API</h3>
+            <ul class="bullet-list">
+              <li>Форматы ответа: JSON, CSV, GeoJSON (для карт).</li>
+              <li>Версионирование: префиксы <code>/api/v1</code>, <code>/api/v2</code>.</li>
+              <li>
+                Ограничения: rate limiting по ключу и IP, настраиваемые квоты для
+                партнёров.
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h3>Управление ключами</h3>
+            <p>
+              В полноценном решении пользователи портала могут запрашивать и
+              управлять своими API-ключами в личном кабинете. В этом демо
+              показан только интерфейс документации.
+            </p>
+          </div>
+        </section>
+      </section>
+
+      <!-- Кабинет ведомства -->
+      <section class="view" id="agencyView">
+        <header class="section-header section-header--with-actions">
+          <div>
+            <h2>Кабинет ведомства</h2>
+            <p class="section-subtitle">
+              Здесь сотрудники ведомств управляют своими наборами: создают новые
+              и обновляют существующие.
+            </p>
+          </div>
+          <div class="section-actions">
+            <button class="btn btn-primary" data-view-target="newDatasetView">
+              Опубликовать новый набор
+            </button>
+          </div>
+        </header>
+
+        <section class="section">
+          <h3>Наборы данных ведомства «Департамент транспорта»</h3>
+          <div class="table-wrapper">
+            <table class="agency-table" id="agencyDatasetsTable"></table>
+          </div>
+        </section>
+      </section>
+
+      <!-- Законодательство -->
+      <section class="view" id="lawsView">
+        <header class="section-header">
+          <h2>Нормативно-правовая база открытых данных</h2>
+          <p class="section-subtitle">
+            Подборка ключевых федеральных и региональных нормативных актов, на
+            основе которых формируется политика в сфере открытых данных.
+          </p>
+        </header>
+
+        <section class="section">
+          <div class="cards-grid">
+            <article class="card">
+              <h3>Федеральное законодательство</h3>
+              <ul class="bullet-list">
+                <li>
+                  Федеральный закон от 27.07.2006 № 149‑ФЗ
+                  «Об информации, информационных технологиях и о защите
+                  информации».
+                </li>
+                <li>
+                  Федеральный закон от 09.02.2009 № 8‑ФЗ
+                  «Об обеспечении доступа к информации о деятельности
+                  государственных органов и органов местного самоуправления».
+                </li>
+                <li>
+                  Распоряжение Правительства Российской Федерации
+                  от 10.07.2013 № 1187‑р.
+                </li>
+                <li>
+                  Постановление Правительства РФ от 10.07.2013 № 583
+                  «Об обеспечении доступа к общедоступной информации
+                  о деятельности государственных органов и органов местного
+                  самоуправления в информационно‑телекоммуникационной сети
+                  „Интернет“ в форме открытых данных».
+                </li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <h3>Региональное регулирование (пример)</h3>
+              <p class="muted">
+                В реальном портале в этом разделе размещаются ссылки на
+                нормативные акты субъекта РФ. Ниже приведён пример для одного
+                из регионов.
+              </p>
+              <ul class="bullet-list">
+                <li>
+                  Областной закон от 21.11.2011 № 383‑26‑ОЗ
+                  «О государственных и муниципальных информационных системах
+                  в Архангельской области».
+                </li>
+                <li>
+                  Постановление Правительства Архангельской области
+                  от 05.07.2016 № 241‑пп
+                  «О государственной информационной системе Архангельской
+                  области „Открытые данные Архангельской области“».
+                </li>
+              </ul>
+              <p class="muted">
+                В коробочном решении перечень актов и ссылки адаптируются под
+                конкретный субъект РФ.
+              </p>
+            </article>
+          </div>
+        </section>
+      </section>
+
+      <!-- Мастер нового набора -->
+      <section class="view" id="newDatasetView">
+        <header class="section-header section-header--with-actions">
+          <div>
+            <button class="back-link" data-view-target="agencyView">
+              ← Назад в кабинет ведомства
+            </button>
+            <h2>Публикация нового набора данных</h2>
+            <p class="section-subtitle">
+              Мастер из трёх шагов, показывающий простоту публикации данных для
+              ведомств.
+            </p>
+          </div>
+        </header>
+
+        <div class="wizard" data-wizard-root>
+          <ol class="wizard-steps">
+            <li class="wizard-step is-active" data-step="1">
+              <span class="wizard-step-index">1</span>
+              <span class="wizard-step-label">Общая информация</span>
+            </li>
+            <li class="wizard-step" data-step="2">
+              <span class="wizard-step-index">2</span>
+              <span class="wizard-step-label">Структура и данные</span>
+            </li>
+            <li class="wizard-step" data-step="3">
+              <span class="wizard-step-index">3</span>
+              <span class="wizard-step-label">Права и публикация</span>
+            </li>
+          </ol>
+
+          <form class="wizard-body">
+            <section
+              class="wizard-panel wizard-panel--active"
+              data-step-panel="1"
+            >
+              <h3>Шаг 1. Общая информация</h3>
+              <div class="form-grid">
+                <label class="field">
+                  <span>Название набора</span>
+                  <input
+                    type="text"
+                    placeholder="Например, Остановки общественного транспорта"
+                  />
+                </label>
+                <label class="field">
+                  <span>Ведомство‑владелец</span>
+                  <input
+                    type="text"
+                    value="Департамент транспорта"
+                    disabled
+                  />
+                </label>
+                <label class="field field--full">
+                  <span>Краткое описание</span>
+                  <textarea
+                    rows="3"
+                    placeholder="Опишите содержание набора и его назначение"
+                  ></textarea>
+                </label>
+                <label class="field">
+                  <span>Тематика</span>
+                  <select>
+                    <option>Транспорт</option>
+                    <option>Здравоохранение</option>
+                    <option>Образование</option>
+                    <option>Экология</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Периодичность обновления</span>
+                  <select>
+                    <option>Ежемесячно</option>
+                    <option>Ежеквартально</option>
+                    <option>Ежегодно</option>
+                    <option>По мере появления</option>
+                  </select>
+                </label>
+              </div>
+            </section>
+
+            <section class="wizard-panel" data-step-panel="2">
+              <h3>Шаг 2. Структура и данные</h3>
+              <p class="muted">
+                В демонстрационной версии файл не загружается на сервер, но
+                показывается, как будет выглядеть процесс.
+              </p>
+              <div class="upload-zone">
+                <input type="file" id="datasetFileInput" hidden />
+                <label for="datasetFileInput" class="upload-drop">
+                  <span class="upload-title">Перетащите CSV/Excel сюда</span>
+                  <span class="upload-subtitle">
+                    или нажмите, чтобы выбрать файл
+                  </span>
+                </label>
+                <p class="muted">
+                  После загрузки портал автоматически определит структуру полей
+                  и предложит типы данных.
+                </p>
+              </div>
+              <h4>Предполагаемая структура</h4>
+              <div class="table-wrapper">
+                <table class="simple-table">
+                  <thead>
+                    <tr>
+                      <th>Поле</th>
+                      <th>Тип</th>
+                      <th>Описание</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>route_id</td>
+                      <td>строка</td>
+                      <td>Идентификатор маршрута</td>
+                    </tr>
+                    <tr>
+                      <td>stop_name</td>
+                      <td>строка</td>
+                      <td>Название остановки</td>
+                    </tr>
+                    <tr>
+                      <td>latitude</td>
+                      <td>число</td>
+                      <td>Широта</td>
+                    </tr>
+                    <tr>
+                      <td>longitude</td>
+                      <td>число</td>
+                      <td>Долгота</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="wizard-panel" data-step-panel="3">
+              <h3>Шаг 3. Права доступа и публикация</h3>
+              <div class="form-grid">
+                <label class="field field--full">
+                  <span>Уровень доступа</span>
+                  <select>
+                    <option>Публичный (открытые данные)</option>
+                    <option>Ограниченный (по запросу)</option>
+                  </select>
+                </label>
+                <label class="field field--full field--inline">
+                  <input type="checkbox" checked />
+                  <span>
+                    Подтверждаю, что набор не содержит персональных и
+                    конфиденциальных данных
+                  </span>
+                </label>
+              </div>
+              <div class="callout">
+                <strong>После публикации</strong> набор появится в каталоге,
+                будет доступен по API и попадёт в отчёты руководству о
+                раскрытии данных.
+              </div>
+            </section>
+          </form>
+
+          <footer class="wizard-footer">
+            <button class="btn btn-ghost" data-wizard-prev disabled>
+              Назад
+            </button>
+            <div class="wizard-footer-spacer"></div>
+            <button class="btn btn-primary" data-wizard-next>
+              Далее
+            </button>
+          </footer>
+        </div>
+      </section>
+
+      <!-- Дашборд руководителя -->
+      <section class="view" id="dashboardView">
+        <header class="section-header">
+          <h2>Дашборд руководителя</h2>
+          <p class="section-subtitle">
+            Общая картина раскрытия открытых данных по ведомствам и тематикам.
+            Все цифры демонстрационные, но структура дашборда соответствует
+            реальному решению.
+          </p>
+        </header>
+
+        <section class="section">
+          <div class="dashboard-grid">
+            <article class="card dashboard-card">
+              <h3>Активность ведомств</h3>
+              <div class="table-wrapper">
+                <table class="simple-table" id="dashboardAgenciesTable"></table>
+              </div>
+            </article>
+            <article class="card dashboard-card">
+              <h3>Наборы по тематикам</h3>
+              <div class="chart-bars" id="dashboardTopicsChart"></div>
+            </article>
+            <article class="card dashboard-card">
+              <h3>Динамика использования API</h3>
+              <div class="chart-line" id="dashboardApiChart"></div>
+            </article>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span>Демо-портал открытых данных</span>
+      <span>Концепция коробочного решения · Мок‑данные</span>
+    </footer>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
+

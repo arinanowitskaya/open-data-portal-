@@ -1,0 +1,12 @@
+{
+  "name": "open-data-portal-demo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Интерактивный демо-сайт портала открытых данных на чистом HTML/CSS/JS.",
+  "scripts": {
+    "start": "npx serve ."
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}
+
